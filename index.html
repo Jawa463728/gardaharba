@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b3f5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Garda Harbour">
+  <title>Garda Harbour — Sirmione</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Garda Harbour game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-panel left">
+        <div class="hud-label">HANDLED</div>
+        <div id="handled">0</div>
+      </div>
+      <div class="hud-panel centre">
+        <div id="timeLabel">10:00</div>
+        <div id="trafficLabel">CALM WATER</div>
+      </div>
+      <div class="hud-panel right">
+        <div class="hud-label">SCORE</div>
+        <div id="score">0</div>
+      </div>
+    </div>
+
+    <div id="dockHud" class="hidden">
+      <div class="dock-chip" data-dock="A"><b>A</b><span>FERRY</span><i id="dockA">CLEAR</i></div>
+      <div class="dock-chip" data-dock="B"><b>B</b><span>OLD PORT</span><i id="dockB">CLEAR</i></div>
+      <div class="dock-chip" data-dock="C"><b>C</b><span>MARINA</span><i id="dockC">CLEAR</i></div>
+    </div>
+
+    <button id="soundBtn" class="round-btn" aria-label="Toggle sound">🔊</button>
+    <button id="pauseBtn" class="round-btn hidden" aria-label="Pause game">Ⅱ</button>
+
+    <div id="toast"></div>
+    <div id="warning" class="hidden"></div>
+
+    <section id="menu" class="screen show">
+      <div class="menu-backdrop"></div>
+      <div class="menu-content">
+        <div class="eyebrow">LAKE GARDA · SIRMIONE</div>
+        <h1>GARDA<br><span>HARBOUR</span></h1>
+        <p class="tagline">Guide ferries, yachts and speedboats safely around the peninsula. One collision ends the shift.</p>
+        <button id="playBtn" class="primary">OPEN THE HARBOUR</button>
+        <div class="best-row">
+          <span>BEST SCORE</span><strong id="bestScore">0</strong>
+        </div>
+        <div class="howto">
+          <div><b>1</b><span>Tap a vessel.</span></div>
+          <div><b>2</b><span>Draw a safe route across the lake.</span></div>
+          <div><b>3</b><span>Bring it to the matching dock — or guide departures out.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" class="screen intro-screen">
+      <div class="intro-copy">
+        <div class="intro-place">SIRMIONE</div>
+        <div class="intro-sub">LAKE GARDA</div>
+        <div id="introStatus" class="intro-status">HARBOUR OPENING</div>
+      </div>
+    </section>
+
+    <section id="paused" class="screen pause-screen">
+      <div class="pause-card">
+        <div class="eyebrow">HARBOUR PAUSED</div>
+        <h2>Take a moment.</h2>
+        <button id="resumeBtn" class="primary">RESUME</button>
+        <button id="quitBtn" class="secondary">END SHIFT</button>
+      </div>
+    </section>
+
+    <section id="gameOver" class="screen">
+      <div class="gameover-card">
+        <div class="eyebrow">MARITIME INCIDENT</div>
+        <h2>SHIFT<br>OVER</h2>
+        <p id="incidentText"></p>
+        <div class="stats">
+          <div><span>SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span>VESSELS</span><strong id="finalHandled">0</strong></div>
+          <div><span>BEST RUN</span><strong id="bestRun">0</strong></div>
+        </div>
+        <div id="newBest" class="new-best hidden">NEW BEST</div>
+        <button id="againBtn" class="primary">REOPEN HARBOUR</button>
+        <button id="menuBtn" class="secondary">BACK TO MENU</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

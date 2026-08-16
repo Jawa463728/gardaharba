@@ -1,0 +1,22 @@
+{
+  "name": "Garda Harbour \u2014 Sirmione",
+  "short_name": "Garda Harbour",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b3f5c",
+  "theme_color": "#0b3f5c",
+  "description": "A mobile harbour-control game set around a stylised Sirmione peninsula on Lake Garda.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
